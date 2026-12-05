@@ -9,7 +9,7 @@
     <p>Creá recorridos, asigná chofer y vehículo, y actualizá el estado de cada viaje.</p>
   </div>
   <div th:replace="~{estructura :: avisos}"></div>
-  <details class="panel formulario-desplegable">
+  <details class="panel formulario-desplegable" data-modal>
     <summary>Planificar un viaje</summary>
     <form class="formulario-grid" th:action="@{/gestion/viajes}" method="post">
       <label>Ciudad de origen<select name="origen" required>
@@ -26,8 +26,27 @@
     </form>
   </details>
   <section class="seccion" aria-labelledby="viajes">
-    <div class="titulo-seccion"><h2 id="viajes">Viajes</h2><p th:text="|${viajes.size()} registrados|"></p></div>
-    <p class="vacio" th:if="${viajes.isEmpty()}">Todavía no hay viajes planificados.</p>
+    <div class="titulo-seccion"><h2 id="viajes">Viajes</h2><p th:text="|${viajes.size()} resultados|"></p></div>
+    <form class="panel filtros filtros-ampliados" th:action="@{/gestion}" method="get">
+      <label>Ciudad de origen o destino
+        <input type="search" name="buscar" th:value="${buscar}" maxlength="90" placeholder="Por ejemplo, Concordia">
+      </label>
+      <label>Estado
+        <select name="estado">
+          <option value="">Todos</option>
+          <option th:each="estado : ${estados}" th:value="${estado.name()}" th:text="${estado.etiqueta}"
+                  th:selected="${estado.name() == filtro}"></option>
+        </select>
+      </label>
+      <label>Salida desde<input type="date" name="desde" th:value="${desde}"></label>
+      <label>Salida hasta<input type="date" name="hasta" th:value="${hasta}"></label>
+      <div class="acciones">
+        <button type="submit">Buscar</button>
+        <a class="enlace" th:href="@{/gestion}">Limpiar</a>
+      </div>
+    </form>
+    <p class="aviso error aviso-filtro" th:if="${errorFiltro}" th:text="${errorFiltro}" role="alert"></p>
+    <p class="vacio aviso-filtro" th:if="${viajes.isEmpty() and errorFiltro == null}">No encontramos viajes con estos filtros.</p>
     <article class="ficha panel" th:each="viaje : ${viajes}" th:id="'viaje-' + ${viaje.id}">
       <div class="ficha-titulo">
         <h3><span th:text="${viaje.origen}"></span> <span aria-hidden="true">→</span> <span th:text="${viaje.destino}"></span></h3>
@@ -39,7 +58,8 @@
         <div><dt>Vehículo</dt><dd th:text="${viaje.patente == null ? 'Sin asignar' : viaje.patente}"></dd></div>
         <div><dt>Chofer</dt><dd th:text="${viaje.nombreChofer == null ? 'Sin asignar' : viaje.nombreChofer}"></dd></div>
       </dl>
-      <details th:if="${viaje.estado.name() == 'PLANIFICADO' or viaje.estado.name() == 'PROGRAMADO'}">
+      <details th:if="${viaje.estado.name() == 'PLANIFICADO' or viaje.estado.name() == 'PROGRAMADO'}" data-modal
+               th:attr="data-titulo=|Gestionar viaje de ${viaje.origen} a ${viaje.destino}|">
         <summary>Gestionar viaje</summary>
         <form th:if="${!viaje.horario.salida.isBefore(ahora)}" class="formulario-grid compacto"
               th:action="@{/gestion/viajes/{id}/asignar(id=${viaje.id})}" method="post">
@@ -57,7 +77,8 @@
         <form class="acciones cierre" th:action="@{/gestion/viajes/{id}/cerrar(id=${viaje.id})}" method="post">
           <button class="secundario" type="submit" name="estado" value="REALIZADO"
                   th:if="${viaje.estado.name() == 'PROGRAMADO' and !viaje.horario.llegada.isAfter(ahora)}">Marcar realizado</button>
-          <button class="secundario peligro" type="submit" name="estado" value="CANCELADO">Cancelar viaje</button>
+          <button class="secundario peligro" type="submit" name="estado" value="CANCELADO"
+                  data-confirmar="Cancelar viaje" data-pregunta="¿Confirmás la cancelación de este viaje?">Cancelar viaje</button>
         </form>
       </details>
     </article>

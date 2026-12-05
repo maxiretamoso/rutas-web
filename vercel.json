@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci --include=dev --prefix client/ui",
+  "buildCommand": "npm run --prefix client/ui build:demo",
+  "outputDirectory": "client/ui/dist-demo"
+}

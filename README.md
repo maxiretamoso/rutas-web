@@ -1,6 +1,6 @@
 # Rutas S.A.
 
-**[Abrir la cartelera de Rutas S.A.](https://rutas-web-7i90.onrender.com/)**
+**[Abrir la cartelera de ejemplo](https://rutas-sa-cartelera.vercel.app/)** · [Abrir el sistema completo](https://rutas-web-7i90.onrender.com/)
 
 Aplicación web para consultar salidas, planificar recorridos y gestionar la asignación de vehículos y choferes. La cartelera y los informes son públicos. Las operaciones de escritura requieren un acceso privado.
 
@@ -31,5 +31,7 @@ La asignación bloquea el viaje, el vehículo y el chofer durante la transacció
 Ejecutá `mvn test` para comprobar las reglas de fechas, habilitaciones y disponibilidad.
 
 ## Despliegue
+
+La cartelera pública de ejemplo se publica como sitio estático en Vercel. Ejecutá `npm run --prefix client/ui build:demo` para generar `client/ui/dist-demo`. Sus recorridos y filtros se ejecutan en el navegador con datos de ejemplo. Los informes y el acceso privado enlazan al sistema de Render.
 
 El `Dockerfile` empaqueta cliente y servidor en una sola aplicación Java. Configurá las credenciales de PostgreSQL y operaciones como secretos del servicio. Usá HTTPS para la sesión de operaciones y configurá `/salud` como control de disponibilidad. Para una base con un esquema dedicado, indicá el esquema mediante `currentSchema` en la URL JDBC. En producción, verificá el certificado TLS de PostgreSQL.

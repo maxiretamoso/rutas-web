@@ -6,6 +6,8 @@
   <meta name="description" content="Cartelera y planificación de viajes de Rutas S.A.">
   <title th:text="|${titulo} · Rutas S.A.|">Rutas S.A.</title>
   <link rel="stylesheet" href="/estilos.css" th:href="@{/estilos.css}">
+  <link rel="icon" type="image/svg+xml" th:href="@{/rutas.svg}">
+  <script th:src="@{/interacciones.js}" defer></script>
 </head>
 <body>
 <header th:fragment="barra(area)" class="barra">
@@ -32,8 +34,10 @@
   </div>
 </header>
 <div th:fragment="avisos" class="avisos">
-  <p th:if="${confirmacion}" th:text="${confirmacion}" class="aviso" role="status"></p>
-  <p th:if="${error}" th:text="${error}" class="aviso error" role="alert"></p>
+  <div th:if="${confirmacion != null or error != null}" class="aviso aviso-notificacion" th:classappend="${error != null ? 'error' : ''}" data-aviso>
+    <p th:text="${error ?: confirmacion}" th:attr="role=${error != null ? 'alert' : 'status'}"></p>
+    <button type="button" class="secundario aviso-cierre" data-cerrar-aviso hidden aria-label="Cerrar aviso">×</button>
+  </div>
 </div>
 <footer th:fragment="pie" class="pie">
   <div class="marco">Rutas S.A.</div>
