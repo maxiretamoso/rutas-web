@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explorá la demo de gestión o ingresá al panel privado de Rutas S.A.">
+  <title>Acceso · Rutas S.A.</title>
+  <link rel="icon" type="image/svg+xml" href="../static/rutas.svg">
+  <link rel="stylesheet" href="../static/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="salto" href="#contenido">Ir al contenido</a>
+    <div class="marco barra-interior">
+      <a class="marca" href="/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="33" height="33" fill="none">
+          <path d="M7 24h3a6 6 0 0 0 6-6v-4a6 6 0 0 1 6-6h3" stroke="currentColor" stroke-width="2"/>
+          <circle cx="6" cy="24" r="3" stroke="currentColor" stroke-width="2"/>
+          <circle cx="26" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="marca-nombre">Rutas <span>S.A.</span></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="/">Cartelera</a>
+        <a href="https://rutas-web-7i90.onrender.com/informes">Informes</a>
+        <a href="/acceso.html" aria-current="page">Acceso</a>
+      </nav>
+    </div>
+  </header>
+  <main class="marco principal acceso" id="contenido" tabindex="-1">
+    <div class="cabecera-pagina"><h1>Acceso</h1></div>
+    <section class="panel acceso-opcion" aria-labelledby="titulo-demo">
+      <h2 id="titulo-demo">Probar la demo de gestión</h2>
+      <p>Consultá Planificación y Catálogos con datos de ejemplo, sin iniciar sesión.</p>
+      <a class="boton-acceso" href="/gestion-demo.html">Entrar a la demo</a>
+    </section>
+    <section class="panel acceso-opcion" aria-labelledby="titulo-privado">
+      <h2 id="titulo-privado">Acceso privado</h2>
+      <p>Ingresá con tus credenciales para gestionar viajes y catálogos.</p>
+      <a class="boton-acceso secundario" href="https://rutas-web-7i90.onrender.com/acceso">Iniciar sesión</a>
+    </section>
+  </main>
+  <footer class="pie"><div class="marco">Rutas S.A.</div></footer>
+</body>
+</html>

@@ -3,7 +3,8 @@
 <head th:replace="~{estructura :: cabecera('Acceso')}"></head>
 <body>
 <header th:replace="~{estructura :: barra('acceso')}"></header>
-<main class="marco principal acceso" id="contenido" tabindex="-1">
+<main class="marco principal acceso" id="contenido" tabindex="-1"
+      th:with="demo=${@environment.getProperty('rutas.demo.url')}">
   <div class="cabecera-pagina">
     <h1>Acceso a operaciones</h1>
     <p>Ingresá para planificar viajes y administrar la flota.</p>
@@ -22,6 +23,11 @@
     </div>
     <button type="submit">Ingresar</button>
   </form>
+  <section class="panel acceso-opcion" aria-labelledby="titulo-demo" th:if="${!#strings.isEmpty(demo)}">
+    <h2 id="titulo-demo">Probar la demo de gestión</h2>
+    <p>Consultá Planificación y Catálogos con datos de ejemplo, sin iniciar sesión.</p>
+    <a class="boton-acceso secundario" th:href="|${demo}/gestion-demo.html|">Entrar a la demo</a>
+  </section>
 </main>
 <footer th:replace="~{estructura :: pie}"></footer>
 </body>

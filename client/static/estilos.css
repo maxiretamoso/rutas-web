@@ -75,7 +75,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; }
 .barra nav a, .barra nav .enlace { color: inherit; text-decoration: none; font-size: .89rem; padding: .45rem .1rem; }
 .barra nav a[aria-current], .barra nav a:hover, .barra nav .enlace:hover { text-decoration: underline; text-underline-offset: .35em; }
-.barra nav .boton-demo { border: 1px solid #e9c6dd; border-radius: 4px; padding-inline: .55rem; font-weight: 650; }
 .barra :focus-visible { outline-color: #f4cde2; }
 .salto { position: absolute; z-index: 2; left: .7rem; top: .7rem; transform: translateY(-180%); padding: .5rem .8rem; background: var(--papel); }
 .salto:focus { transform: none; }
@@ -85,6 +84,11 @@ nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; }
 .cabecera-pagina p { color: var(--muted); max-width: 42rem; }
 .acceso { width: min(100% - 3rem, 490px); }
 .acceso .cabecera-pagina h1 { font-size: clamp(2.4rem, 6vw, 3.7rem); }
+.acceso-opcion { margin-block: 1rem; }
+.acceso-opcion h2 { font: 400 clamp(1.3rem, 4vw, 1.65rem)/1.2 var(--serif); }
+.acceso-opcion p { margin-block: .5rem .9rem; color: var(--muted); }
+.boton-acceso { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .8rem; border: 1px solid var(--boton); border-radius: 3px; background: var(--boton); color: var(--sobre-boton); font-weight: 650; text-decoration: none; }
+.boton-acceso:hover { filter: brightness(.92); }
 .indice { margin-top: 1rem; }
 .seccion { margin-top: 2.3rem; scroll-margin-top: 1rem; }
 .seccion h2 { font: 400 clamp(1.45rem, 3.3vw, 2.1rem)/1.18 var(--serif); letter-spacing: -.025em; margin-bottom: .65rem; }

@@ -10,10 +10,11 @@
   <script type="module" th:src="@{/interacciones.js}"></script>
 </head>
 <body>
-<header th:fragment="barra(area)" class="barra">
+<header th:fragment="barra(area)" class="barra"
+        th:with="demo=${@environment.getProperty('rutas.demo.url')}, tieneDemo=${!#strings.isEmpty(demo)}">
   <a class="salto" href="#contenido">Ir al contenido</a>
   <div class="marco barra-interior">
-    <a class="marca" th:href="@{/}">
+    <a class="marca" th:href="${tieneDemo} ? ${demo} : @{/}">
       <svg aria-hidden="true" viewBox="0 0 32 32" width="33" height="33" fill="none">
         <path d="M7 24h3a6 6 0 0 0 6-6v-4a6 6 0 0 1 6-6h3" stroke="currentColor" stroke-width="2"/>
         <circle cx="6" cy="24" r="3" stroke="currentColor" stroke-width="2"/>
@@ -22,7 +23,8 @@
       <span class="marca-nombre">Rutas <span>S.A.</span></span>
     </a>
     <nav aria-label="Navegación principal">
-      <a th:href="@{/}" th:attr="aria-current=${area == 'cartelera' ? 'page' : null}">Cartelera</a>
+      <a th:href="${tieneDemo} ? ${demo} : @{/}"
+         th:attr="aria-current=${area == 'cartelera' and !tieneDemo ? 'page' : null}">Cartelera</a>
       <a th:href="@{/informes}" th:attr="aria-current=${area == 'informes' ? 'page' : null}">Informes</a>
       <a th:if="${area == 'gestion' or area == 'catalogos'}" th:href="@{/gestion}" th:attr="aria-current=${area == 'gestion' ? 'page' : null}">Planificación</a>
       <a th:if="${area == 'gestion' or area == 'catalogos'}" th:href="@{/gestion/catalogos}" th:attr="aria-current=${area == 'catalogos' ? 'page' : null}">Catálogos</a>
