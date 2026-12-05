@@ -1,5 +1,7 @@
 .git
 target
+**/node_modules
+client/ui/dist
 .env
 .local
 *.log

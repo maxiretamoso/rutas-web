@@ -8,7 +8,7 @@
     <h1>Cartelera de viajes</h1>
     <p>Consultá recorridos, horarios y estado de las salidas. Los horarios corresponden a la Argentina.</p>
   </div>
-  <form class="panel filtros" th:action="@{/}" method="get">
+  <form id="filtros-cartelera" class="panel filtros" th:action="@{/}" method="get">
     <label>Ciudad de origen o destino
       <input type="search" name="buscar" th:value="${buscar}" maxlength="90" placeholder="Por ejemplo, Concordia">
     </label>
@@ -21,10 +21,10 @@
     </label>
     <div class="acciones">
       <button type="submit">Buscar</button>
-      <a class="enlace" th:href="@{/}" th:if="${!buscar.isEmpty() or !filtro.isEmpty()}">Limpiar</a>
+      <a class="enlace" th:href="@{/}">Limpiar</a>
     </div>
   </form>
-  <section class="seccion" aria-labelledby="salidas">
+  <section id="resultados-iniciales" class="seccion" aria-labelledby="salidas">
     <div class="titulo-seccion">
       <h2 id="salidas">Salidas registradas</h2>
       <p th:text="|${viajes.size()} ${viajes.size() == 1 ? 'viaje' : 'viajes'}|"></p>
@@ -46,7 +46,9 @@
       </table>
     </div>
   </section>
+  <div id="resultados-react"></div>
 </main>
 <footer th:replace="~{estructura :: pie}"></footer>
+<script type="module" th:src="@{/interfaz/cartelera.js}"></script>
 </body>
 </html>

@@ -6,6 +6,8 @@ Es una adaptación web del [taller de Programación II](https://github.com/maxir
 
 ## Desarrollo local
 
+Para compilar la cartelera interactiva con Node.js 24, ejecutá `npm ci --prefix client/ui` y `npm run --prefix client/ui build` antes de empaquetar con Maven. La cartelera también funciona con formularios HTML cuando JavaScript está desactivado.
+
 Requiere Java 21, Maven y PostgreSQL. Creá una base dedicada y un usuario con permisos para sus migraciones. Copiá `.env.example` como `.env` y completá las variables de conexión. Para habilitar el acceso a operaciones, configurá `RUTAS_ADMIN_USUARIO` y un hash bcrypt en `RUTAS_ADMIN_HASH`.
 
 En Windows, ejecutá `./iniciar-local.ps1` desde PowerShell. Con las variables ya exportadas, también podés ejecutar `mvn package` y `java -jar target/rutas-web-1.0.0.jar`. La configuración de ejemplo usa el puerto 8085. Flyway crea el esquema y carga los ejemplos en el primer arranque.

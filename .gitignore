@@ -1,4 +1,6 @@
 /target/
+/client/ui/node_modules/
+/client/ui/dist/
 /.env
 /.local/
 /.idea/

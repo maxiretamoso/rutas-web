@@ -1,15 +1,15 @@
 :root {
   color-scheme: light;
-  --fondo: #f5f2f0;
+  --fondo: #f7f2e9;
   --papel: #fffdfb;
   --tinta: #2c2630;
   --muted: #5f5662;
   --linea: #ded6dc;
   --borde-control: #8c7989;
-  --encabezado: #332c37;
-  --marfil: #fbf5f8;
-  --acento: #684455;
-  --boton: #684455;
+  --encabezado: #392639;
+  --marfil: #fbf5e9;
+  --acento: #613c61;
+  --boton: #613c61;
   --sobre-boton: #fffdfb;
   --foco: #8a526a;
   --activo: #eee4eb;
@@ -69,8 +69,9 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .marco { width: min(1100px, calc(100% - 72px)); margin-inline: auto; }
 .barra { background: var(--encabezado); color: var(--marfil); }
 .barra-interior { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: .8rem 1.7rem; padding-block: .55rem; }
-.marca { color: inherit; font: 700 1.6rem/1 var(--serif); letter-spacing: -.04em; text-decoration: none; white-space: nowrap; }
-.marca span { font-size: .75em; font-weight: 400; color: #e0bfd1; }
+.marca { display: inline-flex; gap: 9px; align-items: center; color: inherit; font: 700 1.6rem/1 var(--serif); letter-spacing: -.04em; text-decoration: none; white-space: nowrap; }
+.marca svg, .marca-nombre > span { color: #e9c6dd; }
+.marca-nombre > span { font-size: .75em; font-weight: 400; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; }
 .barra nav a, .barra nav .enlace { color: inherit; text-decoration: none; font-size: .89rem; padding: .45rem .1rem; }
 .barra nav a[aria-current], .barra nav a:hover, .barra nav .enlace:hover { text-decoration: underline; text-underline-offset: .35em; }
@@ -98,7 +99,7 @@ nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; }
 label { min-width: 0; display: grid; gap: .3rem; font-size: .9rem; font-weight: 650; }
 input, select { width: 100%; border: 1px solid var(--borde-control); border-radius: 6px; background: var(--papel); color: var(--tinta); padding: .55rem .65rem; font-weight: 400; }
 input::placeholder { color: var(--muted); }
-button { padding: .5rem .9rem; border-radius: 6px; border: 1px solid var(--boton); color: var(--sobre-boton); background: var(--boton); font-size: .92rem; font-weight: 650; cursor: pointer; }
+button { padding: .5rem .9rem; border-radius: 3px; border: 1px solid var(--boton); color: var(--sobre-boton); background: var(--boton); font-size: .92rem; font-weight: 650; cursor: pointer; }
 button:hover { filter: brightness(.92); }
 .secundario { color: var(--acento); background: var(--papel); border-color: var(--borde-control); }
 .secundario:hover { background: var(--activo); filter: none; }
@@ -133,6 +134,12 @@ details[open] > summary { margin-bottom: .9rem; }
 .pie { border-top: 1px solid var(--linea); padding-block: 1rem 1.3rem; color: var(--muted); font-size: .88rem; }
 .pie span { margin-inline: .24rem; }
 .solo-lectores { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fila-resultado { animation: aparecer-viaje 240ms ease-out; }
+  button { transition: background-color 160ms ease, filter 160ms ease; }
+  @keyframes aparecer-viaje { from { opacity: .62; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+}
 
 @media (max-width: 650px) {
   .marco { width: calc(100% - 32px); }

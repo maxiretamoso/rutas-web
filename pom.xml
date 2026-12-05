@@ -36,6 +36,11 @@
       </resource>
       <resource>
         <directory>${project.basedir}/client</directory>
+        <excludes><exclude>ui/**</exclude></excludes>
+      </resource>
+      <resource>
+        <directory>${project.basedir}/client/ui/dist</directory>
+        <targetPath>static/interfaz</targetPath>
       </resource>
     </resources>
     <plugins>
