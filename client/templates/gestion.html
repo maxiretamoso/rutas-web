@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-AR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{estructura :: cabecera('Planificación')}"></head>
+<body>
+<header th:replace="~{estructura :: barra('gestion')}"></header>
+<main class="marco principal" id="contenido" tabindex="-1">
+  <div class="cabecera-pagina">
+    <h1>Planificación de viajes</h1>
+    <p>Creá recorridos, asigná chofer y vehículo, y actualizá el estado de cada viaje.</p>
+  </div>
+  <div th:replace="~{estructura :: avisos}"></div>
+  <details class="panel formulario-desplegable">
+    <summary>Planificar un viaje</summary>
+    <form class="formulario-grid" th:action="@{/gestion/viajes}" method="post">
+      <label>Ciudad de origen<select name="origen" required>
+        <option value="">Elegir ciudad</option>
+        <option th:each="ciudad : ${ciudades}" th:value="${ciudad.id}" th:text="|${ciudad.nombre} · ${ciudad.provincia}|"></option>
+      </select></label>
+      <label>Ciudad de destino<select name="destino" required>
+        <option value="">Elegir ciudad</option>
+        <option th:each="ciudad : ${ciudades}" th:value="${ciudad.id}" th:text="|${ciudad.nombre} · ${ciudad.provincia}|"></option>
+      </select></label>
+      <label>Fecha y hora de salida<input type="datetime-local" name="salida" required></label>
+      <label>Fecha y hora de llegada<input type="datetime-local" name="llegada" required></label>
+      <div class="acciones"><button type="submit">Guardar viaje</button></div>
+    </form>
+  </details>
+  <section class="seccion" aria-labelledby="viajes">
+    <div class="titulo-seccion"><h2 id="viajes">Viajes</h2><p th:text="|${viajes.size()} registrados|"></p></div>
+    <p class="vacio" th:if="${viajes.isEmpty()}">Todavía no hay viajes planificados.</p>
+    <article class="ficha panel" th:each="viaje : ${viajes}" th:id="'viaje-' + ${viaje.id}">
+      <div class="ficha-titulo">
+        <h3><span th:text="${viaje.origen}"></span> <span aria-hidden="true">→</span> <span th:text="${viaje.destino}"></span></h3>
+        <span class="estado" th:classappend="${#strings.toLowerCase(viaje.estado.name())}" th:text="${viaje.estado.etiqueta}"></span>
+      </div>
+      <dl class="datos">
+        <div><dt>Salida</dt><dd th:text="${#temporals.format(viaje.horario.salida, 'dd/MM/yyyy · HH:mm')}"></dd></div>
+        <div><dt>Llegada</dt><dd th:text="${#temporals.format(viaje.horario.llegada, 'dd/MM/yyyy · HH:mm')}"></dd></div>
+        <div><dt>Vehículo</dt><dd th:text="${viaje.patente == null ? 'Sin asignar' : viaje.patente}"></dd></div>
+        <div><dt>Chofer</dt><dd th:text="${viaje.nombreChofer == null ? 'Sin asignar' : viaje.nombreChofer}"></dd></div>
+      </dl>
+      <details th:if="${viaje.estado.name() == 'PLANIFICADO' or viaje.estado.name() == 'PROGRAMADO'}">
+        <summary>Gestionar viaje</summary>
+        <form th:if="${!viaje.horario.salida.isBefore(ahora)}" class="formulario-grid compacto"
+              th:action="@{/gestion/viajes/{id}/asignar(id=${viaje.id})}" method="post">
+          <label>Vehículo<select name="vehiculo" required>
+            <option value="">Elegir vehículo</option>
+            <option th:each="vehiculo : ${vehiculos}" th:value="${vehiculo.id}" th:selected="${vehiculo.patente == viaje.patente}"
+                    th:text="|${vehiculo.patente} · ${vehiculo.tipo.etiqueta}|"></option>
+          </select></label>
+          <label>Chofer<select name="chofer" required>
+            <option value="">Elegir chofer</option>
+            <option th:each="chofer : ${choferes}" th:value="${chofer.id}" th:text="${chofer.nombre}"></option>
+          </select></label>
+          <button type="submit">Guardar asignación</button>
+        </form>
+        <form class="acciones cierre" th:action="@{/gestion/viajes/{id}/cerrar(id=${viaje.id})}" method="post">
+          <button class="secundario" type="submit" name="estado" value="REALIZADO"
+                  th:if="${viaje.estado.name() == 'PROGRAMADO' and !viaje.horario.llegada.isAfter(ahora)}">Marcar realizado</button>
+          <button class="secundario peligro" type="submit" name="estado" value="CANCELADO">Cancelar viaje</button>
+        </form>
+      </details>
+    </article>
+  </section>
+</main>
+<footer th:replace="~{estructura :: pie}"></footer>
+</body>
+</html>

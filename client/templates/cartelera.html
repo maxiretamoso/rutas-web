@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-AR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{estructura :: cabecera('Cartelera')}"></head>
+<body>
+<header th:replace="~{estructura :: barra('cartelera')}"></header>
+<main class="marco principal" id="contenido" tabindex="-1">
+  <div class="cabecera-pagina">
+    <h1>Cartelera de viajes</h1>
+    <p>Consultá recorridos, horarios y estado de las salidas. Los horarios corresponden a la Argentina.</p>
+  </div>
+  <form class="panel filtros" th:action="@{/}" method="get">
+    <label>Ciudad de origen o destino
+      <input type="search" name="buscar" th:value="${buscar}" maxlength="90" placeholder="Por ejemplo, Concordia">
+    </label>
+    <label>Estado
+      <select name="estado">
+        <option value="">Todos</option>
+        <option th:each="estado : ${estados}" th:value="${estado.name()}"
+                th:text="${estado.etiqueta}" th:selected="${estado.name() == filtro}"></option>
+      </select>
+    </label>
+    <div class="acciones">
+      <button type="submit">Buscar</button>
+      <a class="enlace" th:href="@{/}" th:if="${!buscar.isEmpty() or !filtro.isEmpty()}">Limpiar</a>
+    </div>
+  </form>
+  <section class="seccion" aria-labelledby="salidas">
+    <div class="titulo-seccion">
+      <h2 id="salidas">Salidas registradas</h2>
+      <p th:text="|${viajes.size()} ${viajes.size() == 1 ? 'viaje' : 'viajes'}|"></p>
+    </div>
+    <p class="vacio" th:if="${viajes.isEmpty()}">No encontramos viajes con estos filtros.</p>
+    <div class="tabla" tabindex="0" role="region" aria-labelledby="salidas" th:unless="${viajes.isEmpty()}">
+      <table>
+        <caption class="solo-lectores">Viajes y horarios</caption>
+        <thead><tr><th scope="col">Recorrido</th><th scope="col">Salida</th><th scope="col">Llegada</th><th scope="col">Servicio</th><th scope="col">Estado</th></tr></thead>
+        <tbody>
+        <tr th:each="viaje : ${viajes}">
+          <th scope="row"><strong th:text="${viaje.origen}"></strong> <span aria-hidden="true">→</span> <strong th:text="${viaje.destino}"></strong></th>
+          <td><time th:datetime="${viaje.horario.salida}" th:text="${#temporals.format(viaje.horario.salida, 'dd/MM/yyyy · HH:mm')}"></time></td>
+          <td><time th:datetime="${viaje.horario.llegada}" th:text="${#temporals.format(viaje.horario.llegada, 'dd/MM/yyyy · HH:mm')}"></time></td>
+          <td th:text="${viaje.tipo == null ? 'Por definir' : viaje.tipo.etiqueta}"></td>
+          <td><span class="estado" th:classappend="${#strings.toLowerCase(viaje.estado.name())}" th:text="${viaje.estado.etiqueta}"></span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{estructura :: pie}"></footer>
+</body>
+</html>

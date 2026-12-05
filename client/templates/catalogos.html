@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-AR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{estructura :: cabecera('Catálogos')}"></head>
+<body>
+<header th:replace="~{estructura :: barra('catalogos')}"></header>
+<main class="marco principal" id="contenido" tabindex="-1">
+  <div class="cabecera-pagina">
+    <h1>Catálogos</h1>
+    <p>Administrá la flota, las ciudades y las habilitaciones de los choferes.</p>
+    <nav class="indice" aria-label="Secciones de catálogos">
+      <a href="#ciudades">Ciudades</a><a href="#vehiculos">Vehículos</a><a href="#choferes">Choferes</a>
+    </nav>
+  </div>
+  <div th:replace="~{estructura :: avisos}"></div>
+  <section class="seccion" id="ciudades" aria-labelledby="titulo-ciudades">
+    <h2 id="titulo-ciudades">Ciudades</h2>
+    <details class="panel formulario-desplegable">
+      <summary>Registrar ciudad</summary>
+      <form class="formulario-grid compacto" th:action="@{/gestion/ciudades}" method="post">
+        <label>Nombre<input name="nombre" maxlength="90" required></label>
+        <label>Provincia<input name="provincia" maxlength="90" required></label>
+        <button type="submit">Guardar ciudad</button>
+      </form>
+    </details>
+    <div class="tabla">
+      <table>
+        <caption class="solo-lectores">Ciudades registradas</caption>
+        <thead><tr><th scope="col">Ciudad</th><th scope="col">Provincia</th></tr></thead>
+        <tbody><tr th:each="ciudad : ${ciudades}"><th scope="row" th:text="${ciudad.nombre}"></th><td th:text="${ciudad.provincia}"></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="seccion" id="vehiculos" aria-labelledby="titulo-vehiculos">
+    <h2 id="titulo-vehiculos">Vehículos</h2>
+    <details class="panel formulario-desplegable">
+      <summary>Registrar vehículo</summary>
+      <form class="formulario-grid" th:action="@{/gestion/vehiculos}" method="post">
+        <label>Patente<input name="patente" maxlength="18" required></label>
+        <label>Tipo<select name="tipo" required>
+          <option value="">Elegir tipo</option><option th:each="tipo : ${tipos}" th:value="${tipo.name()}" th:text="${tipo.etiqueta}"></option>
+        </select></label>
+        <label>Capacidad<input type="number" name="capacidad" min="1" max="150" required></label>
+        <button type="submit">Guardar vehículo</button>
+      </form>
+    </details>
+    <div class="tabla">
+      <table>
+        <caption class="solo-lectores">Vehículos registrados</caption>
+        <thead><tr><th scope="col">Patente</th><th scope="col">Tipo</th><th scope="col" class="numero">Capacidad</th></tr></thead>
+        <tbody><tr th:each="vehiculo : ${vehiculos}"><th scope="row" th:text="${vehiculo.patente}"></th><td th:text="${vehiculo.tipo.etiqueta}"></td><td class="numero" th:text="${vehiculo.capacidad}"></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="seccion" id="choferes" aria-labelledby="titulo-choferes">
+    <h2 id="titulo-choferes">Choferes</h2>
+    <details class="panel formulario-desplegable">
+      <summary>Registrar chofer</summary>
+      <form class="formulario-grid" th:action="@{/gestion/choferes}" method="post">
+        <label>Nombre<input name="nombre" maxlength="140" required></label>
+        <label>Licencia<input name="licencia" maxlength="32" required></label>
+        <label>Habilitación inicial<select name="tipo" required>
+          <option value="">Elegir tipo</option><option th:each="tipo : ${tipos}" th:value="${tipo.name()}" th:text="${tipo.etiqueta}"></option>
+        </select></label>
+        <label>Vencimiento<input type="date" name="vence" required></label>
+        <button type="submit">Guardar chofer</button>
+      </form>
+    </details>
+    <article class="ficha panel" th:each="chofer : ${choferes}">
+      <div class="ficha-titulo"><h3 th:text="${chofer.nombre}"></h3><p th:text="|Licencia ${chofer.licencia}|"></p></div>
+      <ul class="habilitaciones">
+        <li th:each="vigencia : ${habilitaciones.get(chofer.id).entrySet()}" th:text="|${vigencia.key.etiqueta} · Vence el ${#temporals.format(vigencia.value, 'dd/MM/yyyy')}|"></li>
+      </ul>
+      <details>
+        <summary>Agregar o renovar habilitación</summary>
+        <form class="formulario-grid compacto" th:action="@{/gestion/choferes/{id}/habilitaciones(id=${chofer.id})}" method="post">
+          <label>Tipo<select name="tipo" required>
+            <option value="">Elegir tipo</option><option th:each="tipo : ${tipos}" th:value="${tipo.name()}" th:text="${tipo.etiqueta}"></option>
+          </select></label>
+          <label>Vencimiento<input type="date" name="vence" required></label>
+          <button type="submit">Guardar habilitación</button>
+        </form>
+      </details>
+    </article>
+  </section>
+</main>
+<footer th:replace="~{estructura :: pie}"></footer>
+</body>
+</html>

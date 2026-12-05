@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-AR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{estructura :: cabecera('Informes')}"></head>
+<body>
+<header th:replace="~{estructura :: barra('informes')}"></header>
+<main class="marco principal" id="contenido" tabindex="-1">
+  <div class="cabecera-pagina">
+    <h1>Informes de viajes</h1>
+    <p>Próximas salidas en colectivo y viajes realizados en ese servicio por chofer.</p>
+  </div>
+  <section class="seccion" aria-labelledby="colectivos">
+    <h2 id="colectivos">Salidas en colectivo</h2>
+    <p class="vacio" th:if="${salidas.isEmpty()}">No hay próximas salidas programadas en colectivo.</p>
+    <div class="tabla" tabindex="0" role="region" aria-labelledby="colectivos" th:unless="${salidas.isEmpty()}">
+      <table>
+        <caption class="solo-lectores">Próximas salidas en colectivo</caption>
+        <thead><tr><th scope="col">Origen</th><th scope="col">Destino</th><th scope="col">Salida</th></tr></thead>
+        <tbody>
+        <tr th:each="viaje : ${salidas}">
+          <td th:text="${viaje.origen}"></td><td th:text="${viaje.destino}"></td>
+          <td><time th:datetime="${viaje.horario.salida}" th:text="${#temporals.format(viaje.horario.salida, 'dd/MM/yyyy · HH:mm')}"></time></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="seccion" aria-labelledby="historial">
+    <h2 id="historial">Viajes realizados</h2>
+    <p class="vacio" th:if="${realizados.isEmpty()}">Todavía no hay viajes realizados.</p>
+    <div class="tabla" tabindex="0" role="region" aria-labelledby="historial" th:unless="${realizados.isEmpty()}">
+      <table>
+        <caption class="solo-lectores">Viajes realizados por chofer</caption>
+        <thead><tr><th scope="col">Chofer</th><th scope="col" class="numero">Viajes realizados</th></tr></thead>
+        <tbody><tr th:each="registro : ${realizados}"><th scope="row" th:text="${registro.nombre}"></th><td class="numero" th:text="${registro.realizados}"></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{estructura :: pie}"></footer>
+</body>
+</html>

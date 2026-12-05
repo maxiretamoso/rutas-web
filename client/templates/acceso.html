@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es-AR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{estructura :: cabecera('Acceso')}"></head>
+<body>
+<header th:replace="~{estructura :: barra('acceso')}"></header>
+<main class="marco principal acceso" id="contenido" tabindex="-1">
+  <div class="cabecera-pagina">
+    <h1>Acceso a operaciones</h1>
+    <p>Ingresá para planificar viajes y administrar la flota.</p>
+  </div>
+  <form class="panel campos" th:action="@{/acceso}" method="post">
+    <p class="aviso error" role="alert" th:if="${param.error}">Usuario o contraseña incorrectos.</p>
+    <label>Usuario
+      <input name="username" autocomplete="username" required>
+    </label>
+    <label>Contraseña
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit">Ingresar</button>
+  </form>
+</main>
+<footer th:replace="~{estructura :: pie}"></footer>
+</body>
+</html>

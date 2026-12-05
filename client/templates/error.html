@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es-AR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{estructura :: cabecera('Error')}"></head>
+<body>
+<header th:replace="~{estructura :: barra('error')}"></header>
+<main class="marco principal acceso" id="contenido" tabindex="-1">
+  <div class="cabecera-pagina">
+    <h1 th:text="${status == 404 ? 'Página no encontrada' : (status == 403 ? 'Acceso restringido' : 'Servicio temporalmente no disponible')}"></h1>
+    <a class="enlace" th:href="@{/}">Volver a la cartelera</a>
+  </div>
+</main>
+<footer th:replace="~{estructura :: pie}"></footer>
+</body>
+</html>

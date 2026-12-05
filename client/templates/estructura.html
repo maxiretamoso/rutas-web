@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-AR" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabecera(titulo)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cartelera y planificación de viajes de Rutas S.A.">
+  <title th:text="|${titulo} · Rutas S.A.|">Rutas S.A.</title>
+  <link rel="stylesheet" href="/estilos.css" th:href="@{/estilos.css}">
+</head>
+<body>
+<header th:fragment="barra(area)" class="barra">
+  <a class="salto" href="#contenido">Ir al contenido</a>
+  <div class="marco barra-interior">
+    <a class="marca" th:href="@{/}">Rutas <span>S.A.</span></a>
+    <nav aria-label="Navegación principal">
+      <a th:href="@{/}" th:attr="aria-current=${area == 'cartelera' ? 'page' : null}">Cartelera</a>
+      <a th:href="@{/informes}" th:attr="aria-current=${area == 'informes' ? 'page' : null}">Informes</a>
+      <a th:if="${area == 'gestion' or area == 'catalogos'}" th:href="@{/gestion}" th:attr="aria-current=${area == 'gestion' ? 'page' : null}">Planificación</a>
+      <a th:if="${area == 'gestion' or area == 'catalogos'}" th:href="@{/gestion/catalogos}" th:attr="aria-current=${area == 'catalogos' ? 'page' : null}">Catálogos</a>
+      <a th:unless="${area == 'gestion' or area == 'catalogos'}" th:href="@{/acceso}" th:attr="aria-current=${area == 'acceso' ? 'page' : null}">Acceso</a>
+      <form th:if="${area == 'gestion' or area == 'catalogos'}" th:action="@{/salir}" method="post">
+        <button class="enlace" type="submit">Cerrar sesión</button>
+      </form>
+    </nav>
+  </div>
+</header>
+<div th:fragment="avisos" class="avisos">
+  <p th:if="${confirmacion}" th:text="${confirmacion}" class="aviso" role="status"></p>
+  <p th:if="${error}" th:text="${error}" class="aviso error" role="alert"></p>
+</div>
+<footer th:fragment="pie" class="pie">
+  <div class="marco">Rutas S.A. <span>·</span> Proyecto con datos de demostración</div>
+</footer>
+</body>
+</html>
