@@ -1,5 +1,7 @@
 # Rutas S.A.
 
+**[Abrir la cartelera de Rutas S.A.](https://rutas-web-7i90.onrender.com/)**
+
 Aplicación web para consultar salidas, planificar recorridos y gestionar la asignación de vehículos y choferes. La cartelera y los informes son públicos. Las operaciones de escritura requieren un acceso privado.
 
 Es una adaptación web del [taller de Programación II](https://github.com/maxiretamoso/P2_Taller), con datos ficticios para la demostración.
