@@ -26,8 +26,8 @@
     </form>
   </details>
   <section class="seccion" aria-labelledby="viajes">
-    <div class="titulo-seccion"><h2 id="viajes">Viajes</h2><p th:text="|${viajes.size()} resultados|"></p></div>
-    <form class="panel filtros filtros-ampliados" th:action="@{/gestion}" method="get">
+    <h2 id="viajes">Viajes</h2>
+    <form class="panel filtros filtros-ampliados" id="filtros-gestion" th:action="@{/gestion}" method="get">
       <label>Ciudad de origen o destino
         <input type="search" name="buscar" th:value="${buscar}" maxlength="90" placeholder="Por ejemplo, Concordia">
       </label>
@@ -42,9 +42,12 @@
       <label>Salida hasta<input type="date" name="hasta" th:value="${hasta}"></label>
       <div class="acciones">
         <button type="submit">Buscar</button>
-        <a class="enlace" th:href="@{/gestion}">Limpiar</a>
+        <a class="enlace" th:href="@{/gestion}" data-limpiar-filtros>Limpiar filtros</a>
       </div>
     </form>
+    <p id="error-busqueda-gestion" class="aviso error aviso-filtro" role="alert" hidden></p>
+    <div id="resultados-gestion">
+    <p class="cuenta-demo" th:text="|${viajes.size()} resultados|" role="status"></p>
     <p class="aviso error aviso-filtro" th:if="${errorFiltro}" th:text="${errorFiltro}" role="alert"></p>
     <p class="vacio aviso-filtro" th:if="${viajes.isEmpty() and errorFiltro == null}">No encontramos viajes con estos filtros.</p>
     <article class="ficha panel" th:each="viaje : ${viajes}" th:id="'viaje-' + ${viaje.id}">
@@ -82,6 +85,7 @@
         </form>
       </details>
     </article>
+    </div>
   </section>
 </main>
 <footer th:replace="~{estructura :: pie}"></footer>

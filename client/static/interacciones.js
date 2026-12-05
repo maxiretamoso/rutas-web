@@ -1,3 +1,5 @@
+import { activarBusqueda, direccionConFiltros, limitarEspera } from "./busqueda.js";
+
 function elemento(etiqueta, clase, texto) {
   const nodo = document.createElement(etiqueta);
   nodo.className = clase;
@@ -23,8 +25,9 @@ function crearDialogo(titulo) {
   return dialogo;
 }
 
-if (typeof HTMLDialogElement !== "undefined" && typeof HTMLDialogElement.prototype.showModal === "function") {
-  document.querySelectorAll("details[data-modal]").forEach((detalle) => {
+function inicializarModales(contenedor) {
+  if (typeof HTMLDialogElement === "undefined" || typeof HTMLDialogElement.prototype.showModal !== "function") return;
+  contenedor.querySelectorAll("details[data-modal]").forEach((detalle) => {
     const resumen = detalle.querySelector("summary");
     const disparador = boton(resumen.textContent.trim());
     const dialogo = crearDialogo(detalle.dataset.titulo || disparador.textContent);
@@ -36,7 +39,7 @@ if (typeof HTMLDialogElement !== "undefined" && typeof HTMLDialogElement.prototy
     detalle.replaceWith(disparador, dialogo);
   });
 
-  document.querySelectorAll("[data-confirmar]").forEach((accion) => {
+  contenedor.querySelectorAll("[data-confirmar]").forEach((accion) => {
     const formulario = accion.form;
     let confirmado = false;
     formulario.addEventListener("submit", (evento) => {
@@ -60,6 +63,42 @@ if (typeof HTMLDialogElement !== "undefined" && typeof HTMLDialogElement.prototy
       document.body.append(dialogo);
       dialogo.showModal();
     });
+  });
+}
+
+inicializarModales(document);
+
+const filtrosGestion = document.querySelector("#filtros-gestion");
+if (filtrosGestion) {
+  const resultados = document.querySelector("#resultados-gestion");
+  const error = document.querySelector("#error-busqueda-gestion");
+  activarBusqueda(filtrosGestion, async (parametros, signal) => {
+    resultados.setAttribute("aria-busy", "true");
+    error.hidden = true;
+    const direccion = direccionConFiltros(filtrosGestion.action, parametros);
+    try {
+      const respuesta = await fetch(direccion, { signal: limitarEspera(signal) });
+      if (signal.aborted) return;
+      if (!respuesta.ok) throw new Error();
+      if (respuesta.redirected && new URL(respuesta.url).pathname === "/acceso") {
+        window.location.assign(respuesta.url);
+        return;
+      }
+      const html = new DOMParser().parseFromString(await respuesta.text(), "text/html");
+      const nuevosResultados = html.getElementById("resultados-gestion");
+      if (!nuevosResultados) throw new Error();
+      if (signal.aborted) return;
+      resultados.replaceChildren(...nuevosResultados.childNodes);
+      inicializarModales(resultados);
+      history.replaceState(null, "", direccion);
+    } catch {
+      if (!signal.aborted) {
+        error.textContent = "No pudimos actualizar los resultados. Volvé a cambiar un filtro o recargá Planificación.";
+        error.hidden = false;
+      }
+    } finally {
+      if (!signal.aborted) resultados.removeAttribute("aria-busy");
+    }
   });
 }
 

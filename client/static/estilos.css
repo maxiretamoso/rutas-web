@@ -75,6 +75,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; }
 .barra nav a, .barra nav .enlace { color: inherit; text-decoration: none; font-size: .89rem; padding: .45rem .1rem; }
 .barra nav a[aria-current], .barra nav a:hover, .barra nav .enlace:hover { text-decoration: underline; text-underline-offset: .35em; }
+.barra nav .boton-demo { border: 1px solid #e9c6dd; border-radius: 4px; padding-inline: .55rem; font-weight: 650; }
 .barra :focus-visible { outline-color: #f4cde2; }
 .salto { position: absolute; z-index: 2; left: .7rem; top: .7rem; transform: translateY(-180%); padding: .5rem .8rem; background: var(--papel); }
 .salto:focus { transform: none; }
@@ -94,6 +95,12 @@ nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; }
 .filtros { grid-template-columns: minmax(0, 2fr) minmax(8rem, 1fr) auto; }
 .filtros-ampliados { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .filtros-ampliados .acciones { grid-column: 1 / -1; }
+.filtros-directos .enlace { cursor: pointer; text-decoration: underline; }
+.filtros-directos + .resultados-react .fila-resultado { animation: none; }
+.cabecera-demo { margin-bottom: .8rem; }
+.cuenta-demo { margin-block: .9rem .65rem; color: var(--muted); font-size: .9rem; }
+button:disabled { opacity: .65; cursor: not-allowed; }
+button:disabled:hover { filter: none; }
 .aviso-filtro { margin-top: 1rem; }
 .seccion > .ficha:not(:first-of-type) { margin-top: .7rem; }
 .seccion > .ficha:first-of-type { margin-top: 1rem; }

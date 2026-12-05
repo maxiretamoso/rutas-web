@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explorá la planificación y los catálogos de Rutas S.A. con datos de ejemplo.">
+  <title>Demo de gestión · Rutas S.A.</title>
+  <link rel="icon" type="image/svg+xml" href="../static/rutas.svg">
+</head>
+<body>
+  <header class="barra">
+    <a class="salto" href="#contenido">Ir al contenido</a>
+    <div class="marco barra-interior">
+      <a class="marca" href="/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="33" height="33" fill="none">
+          <path d="M7 24h3a6 6 0 0 0 6-6v-4a6 6 0 0 1 6-6h3" stroke="currentColor" stroke-width="2"/>
+          <circle cx="6" cy="24" r="3" stroke="currentColor" stroke-width="2"/>
+          <circle cx="26" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="marca-nombre">Rutas <span>S.A.</span></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="/">Cartelera</a>
+        <a href="#planificacion">Planificación</a>
+        <a href="#catalogos">Catálogos</a>
+        <a href="https://rutas-web-7i90.onrender.com/acceso">Acceso privado</a>
+      </nav>
+    </div>
+  </header>
+  <main class="marco principal" id="contenido" tabindex="-1">
+    <div class="cabecera-pagina">
+      <h1>Demo de gestión</h1>
+      <p>Explorá la planificación y los catálogos con datos de ejemplo. La demo es de solo lectura.</p>
+    </div>
+    <section id="planificacion" class="seccion" aria-labelledby="titulo-planificacion">
+      <div class="titulo-seccion cabecera-demo">
+        <h2 id="titulo-planificacion">Planificación de viajes</h2>
+        <button type="button" class="secundario" disabled>Planificar un viaje</button>
+      </div>
+      <div id="demo-planificacion"></div>
+    </section>
+    <section id="catalogos" class="seccion" aria-labelledby="titulo-catalogos">
+      <h2 id="titulo-catalogos">Catálogos</h2>
+      <div id="demo-catalogos"></div>
+    </section>
+    <noscript><p class="vacio">Activá JavaScript para consultar los datos de ejemplo.</p></noscript>
+  </main>
+  <footer class="pie"><div class="marco">Rutas S.A.</div></footer>
+  <script type="module" src="./gestion-demo.jsx"></script>
+</body>
+</html>
