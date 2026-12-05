@@ -1,8 +1,9 @@
 FROM node:24-bookworm-slim AS frontend
-WORKDIR /interfaz
+WORKDIR /cliente/ui
 COPY client/ui/package*.json ./
 RUN npm ci
 COPY client/ui ./
+COPY client/static/busqueda.js /cliente/static/busqueda.js
 RUN npm run build
 
 FROM maven:3.9-eclipse-temurin-21 AS build
@@ -10,7 +11,7 @@ WORKDIR /build
 COPY pom.xml .
 COPY server ./server
 COPY client ./client
-COPY --from=frontend /interfaz/dist ./client/ui/dist
+COPY --from=frontend /cliente/ui/dist ./client/ui/dist
 RUN mvn -B -ntp package
 
 FROM eclipse-temurin:21-jre
