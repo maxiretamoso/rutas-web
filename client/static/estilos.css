@@ -132,7 +132,6 @@ details[open] > summary { margin-bottom: .9rem; }
 .aviso { border-inline-start: 3px solid var(--acento); margin-bottom: .8rem; }
 .aviso.error { color: var(--cancelado); background: var(--cancelado-fondo); border-color: var(--cancelado); }
 .pie { border-top: 1px solid var(--linea); padding-block: 1rem 1.3rem; color: var(--muted); font-size: .88rem; }
-.pie span { margin-inline: .24rem; }
 .solo-lectores { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
