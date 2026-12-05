@@ -7,7 +7,7 @@
   <title th:text="|${titulo} · Rutas S.A.|">Rutas S.A.</title>
   <link rel="stylesheet" href="/estilos.css" th:href="@{/estilos.css}">
   <link rel="icon" type="image/svg+xml" th:href="@{/rutas.svg}">
-  <script th:src="@{/interacciones.js}" defer></script>
+  <script type="module" th:src="@{/interacciones.js}"></script>
 </head>
 <body>
 <header th:fragment="barra(area)" class="barra">

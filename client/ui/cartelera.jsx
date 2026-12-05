@@ -1,43 +1,34 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import TablaViajes from "./TablaViajes.jsx";
+import { activarBusqueda, direccionConFiltros, limitarEspera } from "../static/busqueda.js";
 
 function Resultados({ formulario, inicial }) {
   const [viajes, setViajes] = useState(null);
   const [cargando, setCargando] = useState(false);
+  const [error, setError] = useState(false);
 
-  useEffect(() => {
-    let solicitud;
-    async function buscar(evento) {
-      evento.preventDefault();
-      solicitud?.abort();
-      const actual = new AbortController();
-      solicitud = actual;
-      const query = new URLSearchParams(new FormData(formulario));
-      setCargando(true);
-      try {
-        const respuesta = await fetch(`/api/v1/viajes?${query}`, { signal: actual.signal });
-        if (!respuesta.ok) throw new Error();
-        const resultados = await respuesta.json();
-        if (actual.signal.aborted) return;
-        setViajes(resultados);
-        inicial.hidden = true;
-        history.replaceState(null, "", `/?${query}`);
-      } catch {
-        if (!actual.signal.aborted) formulario.submit();
-      } finally {
-        if (!actual.signal.aborted) setCargando(false);
-      }
+  useEffect(() => activarBusqueda(formulario, async (query, signal) => {
+    setCargando(true);
+    setError(false);
+    try {
+      const respuesta = await fetch(direccionConFiltros("/api/v1/viajes", query), { signal: limitarEspera(signal) });
+      if (!respuesta.ok) throw new Error();
+      const resultados = await respuesta.json();
+      if (signal.aborted) return;
+      setViajes(resultados);
+      inicial.hidden = true;
+      history.replaceState(null, "", direccionConFiltros("/", query));
+    } catch {
+      if (!signal.aborted) setError(true);
+    } finally {
+      if (!signal.aborted) setCargando(false);
     }
-    formulario.addEventListener("submit", buscar);
-    return () => {
-      solicitud?.abort();
-      formulario.removeEventListener("submit", buscar);
-    };
-  }, [formulario, inicial]);
+  }), [formulario, inicial]);
 
   return <>
     <p className="solo-lectores" role="status">{cargando ? "Buscando viajes" : ""}</p>
+    {error && <p className="aviso error aviso-filtro" role="alert">No pudimos actualizar los resultados. Volvé a cambiar un filtro o recargá la cartelera.</p>}
     {viajes && <TablaViajes viajes={viajes} tituloId="salidas-react" cargando={cargando} />}
   </>;
 }
