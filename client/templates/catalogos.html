@@ -14,7 +14,7 @@
   <div th:replace="~{estructura :: avisos}"></div>
   <section class="seccion" id="ciudades" aria-labelledby="titulo-ciudades">
     <h2 id="titulo-ciudades">Ciudades</h2>
-    <details class="panel formulario-desplegable">
+    <details class="panel formulario-desplegable" data-modal>
       <summary>Registrar ciudad</summary>
       <form class="formulario-grid compacto" th:action="@{/gestion/ciudades}" method="post">
         <label>Nombre<input name="nombre" maxlength="90" required></label>
@@ -32,7 +32,7 @@
   </section>
   <section class="seccion" id="vehiculos" aria-labelledby="titulo-vehiculos">
     <h2 id="titulo-vehiculos">Vehículos</h2>
-    <details class="panel formulario-desplegable">
+    <details class="panel formulario-desplegable" data-modal>
       <summary>Registrar vehículo</summary>
       <form class="formulario-grid" th:action="@{/gestion/vehiculos}" method="post">
         <label>Patente<input name="patente" maxlength="18" required></label>
@@ -53,7 +53,7 @@
   </section>
   <section class="seccion" id="choferes" aria-labelledby="titulo-choferes">
     <h2 id="titulo-choferes">Choferes</h2>
-    <details class="panel formulario-desplegable">
+    <details class="panel formulario-desplegable" data-modal>
       <summary>Registrar chofer</summary>
       <form class="formulario-grid" th:action="@{/gestion/choferes}" method="post">
         <label>Nombre<input name="nombre" maxlength="140" required></label>
@@ -70,7 +70,7 @@
       <ul class="habilitaciones">
         <li th:each="vigencia : ${habilitaciones.get(chofer.id).entrySet()}" th:text="|${vigencia.key.etiqueta} · Vence el ${#temporals.format(vigencia.value, 'dd/MM/yyyy')}|"></li>
       </ul>
-      <details>
+      <details data-modal th:attr="data-titulo=|Habilitación de ${chofer.nombre}|">
         <summary>Agregar o renovar habilitación</summary>
         <form class="formulario-grid compacto" th:action="@{/gestion/choferes/{id}/habilitaciones(id=${chofer.id})}" method="post">
           <label>Tipo<select name="tipo" required>

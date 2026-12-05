@@ -14,6 +14,9 @@ import jakarta.validation.constraints.Size;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
+import java.util.Arrays;
+import java.util.List;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,6 +26,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -37,9 +41,36 @@ public class GestionController {
     }
 
     @GetMapping
-    String viajes(Model modelo) {
+    String viajes(@RequestParam(defaultValue = "") String buscar,
+                  @RequestParam(defaultValue = "") String estado,
+                  @RequestParam(defaultValue = "") String desde,
+                  @RequestParam(defaultValue = "") String hasta, Model modelo) {
+        String texto = buscar.strip();
+        String consulta = texto.substring(0, Math.min(90, texto.length()));
+        EstadoViaje filtro = Arrays.stream(EstadoViaje.values()).filter(valor -> valor.name().equals(estado))
+            .findFirst().orElse(null);
+        modelo.addAttribute("buscar", consulta);
+        modelo.addAttribute("estados", EstadoViaje.values());
+        modelo.addAttribute("filtro", filtro == null ? "" : filtro.name());
+        modelo.addAttribute("desde", desde);
+        modelo.addAttribute("hasta", hasta);
         modelo.addAttribute("ahora", LocalDateTime.now(reloj));
-        modelo.addAttribute("viajes", planificacion.viajes("", null));
+        try {
+            LocalDate inicio = desde.isBlank() ? null : LocalDate.parse(desde);
+            LocalDate fin = hasta.isBlank() ? null : LocalDate.parse(hasta);
+            if (inicio != null && fin != null && fin.isBefore(inicio)) {
+                modelo.addAttribute("errorFiltro", "La fecha «Hasta» tiene que ser igual o posterior a «Desde».");
+                modelo.addAttribute("viajes", List.of());
+            } else {
+                modelo.addAttribute("viajes", planificacion.viajes(consulta, filtro).stream().filter(viaje -> {
+                    LocalDate salida = viaje.horario().salida().toLocalDate();
+                    return (inicio == null || !salida.isBefore(inicio)) && (fin == null || !salida.isAfter(fin));
+                }).toList());
+            }
+        } catch (DateTimeParseException error) {
+            modelo.addAttribute("errorFiltro", "Revisá las fechas de salida e intentá de nuevo.");
+            modelo.addAttribute("viajes", List.of());
+        }
         modelo.addAttribute("ciudades", planificacion.ciudades());
         modelo.addAttribute("choferes", planificacion.choferes());
         modelo.addAttribute("vehiculos", planificacion.vehiculos());
@@ -75,7 +106,8 @@ public class GestionController {
     @PostMapping("/viajes/{id}/cerrar")
     String cerrar(@PathVariable long id, @Valid @ModelAttribute FormularioCierre form,
                   BindingResult errores, RedirectAttributes aviso) {
-        return ejecutar(errores, aviso, "#viaje-" + id, "Estado actualizado.",
+        String exito = form.estado() == EstadoViaje.CANCELADO ? "El viaje se canceló." : "El viaje se marcó como realizado.";
+        return ejecutar(errores, aviso, "#viaje-" + id, exito,
             () -> planificacion.cerrar(id, form.estado()));
     }
 
@@ -106,7 +138,18 @@ public class GestionController {
 
     private String ejecutar(BindingResult errores, RedirectAttributes aviso, String destino, String exito, Runnable accion) {
         if (errores.hasErrors()) {
-            aviso.addFlashAttribute("error", "Revisá los campos obligatorios y el formato de los datos.");
+            String campo = errores.getFieldError() == null ? "" : errores.getFieldError().getField();
+            aviso.addFlashAttribute("error", switch (campo) {
+                case "origen" -> "Elegí una ciudad de origen.";
+                case "destino" -> "Elegí una ciudad de destino.";
+                case "salida" -> "Ingresá una fecha y hora de salida válidas.";
+                case "llegada" -> "Ingresá una fecha y hora de llegada válidas.";
+                case "vehiculo" -> "Elegí un vehículo para el viaje.";
+                case "chofer" -> "Elegí un chofer para el viaje.";
+                case "vence" -> "Ingresá una fecha de vencimiento válida.";
+                case "capacidad" -> "Ingresá una capacidad entre 1 y 150 pasajeros.";
+                default -> "Revisá los campos obligatorios y el formato de los datos.";
+            });
         } else {
             try {
                 accion.run();

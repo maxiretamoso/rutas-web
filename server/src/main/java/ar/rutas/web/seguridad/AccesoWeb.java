@@ -18,7 +18,7 @@ public class AccesoWeb {
         return http
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/gestion", "/gestion/**").hasRole("OPERACIONES")
-                .requestMatchers(HttpMethod.GET, "/api/v1/viajes", "/interfaz/cartelera.js").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/viajes", "/interfaz/cartelera.js", "/interacciones.js", "/rutas.svg").permitAll()
                 .requestMatchers("/", "/informes", "/acceso", "/salud", "/estilos.css", "/error").permitAll()
                 .anyRequest().denyAll())
             .formLogin(form -> form.loginPage("/acceso").loginProcessingUrl("/acceso").defaultSuccessUrl("/gestion", true))

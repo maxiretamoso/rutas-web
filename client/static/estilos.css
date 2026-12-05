@@ -92,6 +92,11 @@ nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; }
 .panel { border: 1px solid var(--linea); border-radius: 10px; background: var(--papel); padding: clamp(1rem, 3vw, 1.4rem); }
 .filtros, .formulario-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: .8rem 1.15rem; }
 .filtros { grid-template-columns: minmax(0, 2fr) minmax(8rem, 1fr) auto; }
+.filtros-ampliados { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.filtros-ampliados .acciones { grid-column: 1 / -1; }
+.aviso-filtro { margin-top: 1rem; }
+.seccion > .ficha:not(:first-of-type) { margin-top: .7rem; }
+.seccion > .ficha:first-of-type { margin-top: 1rem; }
 .formulario-grid > button, .campos button { justify-self: start; }
 .formulario-grid.compacto { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
 .campos { display: grid; gap: .85rem; }
@@ -131,6 +136,20 @@ details[open] > summary { margin-bottom: .9rem; }
 .vacio, .aviso { padding: .85rem 1rem; border-radius: 6px; background: var(--activo); color: var(--tinta); }
 .aviso { border-inline-start: 3px solid var(--acento); margin-bottom: .8rem; }
 .aviso.error { color: var(--cancelado); background: var(--cancelado-fondo); border-color: var(--cancelado); }
+.aviso-notificacion { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.aviso-notificacion button[hidden], .ver-clave[hidden] { display: none; }
+.aviso-cierre, .dialogo-cierre { min-width: 42px; padding: .25rem; font-size: 1.2rem; }
+.campo-clave { display: grid; gap: .3rem; }
+.control-clave { position: relative; }
+.control-clave input { padding-inline-end: 5.4rem; }
+.ver-clave { position: absolute; inset: 4px 5px 4px auto; min-height: 0; padding-inline: .5rem; }
+.ver-clave:hover { background: var(--activo); }
+.dialogo { width: min(600px, calc(100% - 32px)); max-height: calc(100% - 2rem); color: var(--tinta); }
+.dialogo::backdrop { background: rgb(21 15 22 / 65%); }
+.dialogo-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.dialogo h2 { margin: 0; font: 400 clamp(1.35rem, 4vw, 1.75rem)/1.2 var(--serif); }
+.dialogo-cierre { flex: 0 0 auto; }
+.ficha > button[aria-haspopup="dialog"] { margin-top: .35rem; }
 .pie { border-top: 1px solid var(--linea); padding-block: 1rem 1.3rem; color: var(--muted); font-size: .88rem; }
 .solo-lectores { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 

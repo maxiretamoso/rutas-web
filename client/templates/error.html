@@ -5,7 +5,9 @@
 <header th:replace="~{estructura :: barra('error')}"></header>
 <main class="marco principal acceso" id="contenido" tabindex="-1">
   <div class="cabecera-pagina">
-    <h1 th:text="${status == 404 ? 'Página no encontrada' : (status == 403 ? 'Acceso restringido' : 'Servicio temporalmente no disponible')}"></h1>
+    <h1 th:text="${status == 404 ? 'Página no encontrada' : (status == 403 ? 'Acceso restringido' : (status < 500 ? 'Solicitud inválida' : 'Servicio temporalmente no disponible'))}"></h1>
+    <p th:text="${status == 404 ? 'El enlace pudo haber cambiado.' : (status == 403 ? 'Ingresá a operaciones o iniciá sesión nuevamente.' : (status < 500 ? 'Revisá los datos e intentá de nuevo.' : 'No pudimos completar la solicitud. Volvé a intentar en unos momentos.'))}"></p>
+    <p th:if="${status == 403}"><a class="enlace" th:href="@{/acceso}">Ir al acceso privado</a></p>
     <a class="enlace" th:href="@{/}">Volver a la cartelera</a>
   </div>
 </main>

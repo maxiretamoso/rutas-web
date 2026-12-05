@@ -1,6 +1,7 @@
 /target/
 /client/ui/node_modules/
 /client/ui/dist/
+/client/ui/dist-demo/
 /.env
 /.local/
 /.idea/

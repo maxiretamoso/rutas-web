@@ -2,6 +2,7 @@
 target
 **/node_modules
 client/ui/dist
+client/ui/dist-demo
 .env
 .local
 *.log
