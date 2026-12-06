@@ -56,7 +56,7 @@ nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; }
 .principal { flex: 1; padding-block: clamp(2.25rem, 7vw, 4.9rem) 4rem; }
 .cabecera-pagina { margin-bottom: 2rem; }
 .cabecera-pagina h1 { font: 400 clamp(2.6rem, 6vw, 5rem)/1.02 var(--serif); letter-spacing: -.055em; margin-bottom: .65rem; }
-.cabecera-pagina p { color: var(--muted); max-width: 42rem; }
+.cabecera-pagina p { color: var(--muted); max-width: 42rem; text-wrap: pretty; }
 .acceso { width: min(100% - 3rem, 490px); }
 .acceso .cabecera-pagina h1 { font-size: clamp(2.4rem, 6vw, 3.7rem); }
 .acceso-opcion { margin-block: 1rem; }
@@ -150,4 +150,45 @@ details[open] > summary { margin-bottom: .9rem; }
   .barra-interior { align-items: start; flex-direction: column; padding-block: .75rem; }
   .filtros, .formulario-grid, .formulario-grid.compacto { grid-template-columns: minmax(0, 1fr); }
   .principal { padding-bottom: 2.75rem; }
+}
+
+
+.barra nav a, .barra nav .enlace {
+  border-radius: .25rem;
+}
+.barra nav :is(a, .enlace):is(:hover, :focus-visible) {
+  background: rgb(255 253 251 / 14%);
+}
+.carga-cartelera {
+  margin-block: .85rem;
+  display: grid;
+  gap: .55rem;
+}
+.carga-cartelera span {
+  height: .7rem;
+  background: var(--activo);
+  border-radius: .2rem;
+}
+.carga-cartelera span:nth-child(2) { width: 80%; }
+.carga-cartelera span:nth-child(3) { width: 64%; }
+.busqueda-cartelera[aria-busy="true"] .tabla,
+#resultados-gestion[aria-busy="true"] .ficha {
+  opacity: .55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .principal, .dialogo[open] { animation: entrar-rutas 280ms cubic-bezier(.22, .66, .3, 1); }
+  .barra nav :is(a, .enlace), .boton-acceso, button:not(:disabled) {
+    transition: background-color 180ms ease, filter 180ms ease, transform 180ms ease;
+  }
+  .carga-cartelera span {
+    background: linear-gradient(105deg, var(--activo) 15%, var(--papel) 43%, var(--activo) 70%) 100% 0 / 240% 100%;
+    animation: cargar-rutas 1.35s ease-in-out infinite;
+  }
+  @keyframes entrar-rutas { from { opacity: 0; transform: translateY(5px); } }
+  @keyframes cargar-rutas { to { background-position-x: -100%; } }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .barra nav :is(a, .enlace):hover, .boton-acceso:hover, button:not(:disabled):hover { transform: translateY(-1px); }
 }
