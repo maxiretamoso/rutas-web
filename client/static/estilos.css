@@ -171,6 +171,15 @@ details[open] > summary { margin-bottom: .9rem; }
 }
 .carga-cartelera span:nth-child(2) { width: 80%; }
 .carga-cartelera span:nth-child(3) { width: 64%; }
+#resultados-gestion[aria-busy="true"]::before {
+  content: "";
+  display: block;
+  height: .7rem;
+  width: 70%;
+  margin-block: .75rem;
+  border-radius: .2rem;
+  background: var(--activo);
+}
 .busqueda-cartelera[aria-busy="true"] .tabla,
 #resultados-gestion[aria-busy="true"] .ficha {
   opacity: .55;
@@ -181,7 +190,7 @@ details[open] > summary { margin-bottom: .9rem; }
   .barra nav :is(a, .enlace), .boton-acceso, button:not(:disabled) {
     transition: background-color 180ms ease, filter 180ms ease, transform 180ms ease;
   }
-  .carga-cartelera span {
+  .carga-cartelera span, #resultados-gestion[aria-busy="true"]::before {
     background: linear-gradient(105deg, var(--activo) 15%, var(--papel) 43%, var(--activo) 70%) 100% 0 / 240% 100%;
     animation: cargar-rutas 1.35s ease-in-out infinite;
   }
