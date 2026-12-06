@@ -25,31 +25,6 @@
   --serif: Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --fondo: #242027;
-    --papel: #302933;
-    --tinta: #f8eff5;
-    --muted: #d4c5d0;
-    --linea: #554956;
-    --borde-control: #a18d9f;
-    --acento: #efbccf;
-    --boton: #e1abc1;
-    --sobre-boton: #33212b;
-    --foco: #f1bad0;
-    --activo: #443544;
-    --plan: #e9dce8;
-    --plan-fondo: #463b48;
-    --programado: #f4c7d7;
-    --programado-fondo: #543847;
-    --realizado: #e5d2f0;
-    --realizado-fondo: #453950;
-    --cancelado: #f4c4b8;
-    --cancelado-fondo: #523830;
-  }
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0;
