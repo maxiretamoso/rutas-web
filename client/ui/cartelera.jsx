@@ -29,7 +29,7 @@ function Resultados({ formulario, inicial }) {
   return <div className="busqueda-cartelera" aria-busy={cargando}>
     <p className="solo-lectores" role="status">{cargando ? "Buscando viajes" : ""}</p>
     {error && <p className="aviso error aviso-filtro" role="alert">No pudimos actualizar los resultados. Volvé a cambiar un filtro o recargá la cartelera.</p>}
-    {cargando && !viajes && <div className="carga-cartelera" aria-hidden="true"><span /><span /><span /></div>}
+    {cargando && <div className="carga-cartelera" aria-hidden="true"><span /><span /><span /></div>}
     {viajes && <TablaViajes viajes={viajes} tituloId="salidas-react" cargando={cargando} />}
   </div>;
 }
